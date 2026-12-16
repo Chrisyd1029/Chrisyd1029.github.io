@@ -198,19 +198,36 @@ function runCommand(rawCommand) {
 
   // Traite la commande d'aide.
   if (command === "help") {
-    addTerminalLines([
-      "Commandes disponibles :",
-      "help                 Afficher cette aide",
-      "whoami               Présenter mon profil",
-      "interests            Afficher mes centres d'intérêt",
-      "projects             Résumer mes projets",
-      "experience           Résumer mes expériences",
-      "skills               Afficher mes compétences",
-      "contact              Afficher mes coordonnées",
-      "clear                Effacer le terminal",
-      "window <fichier>     Ouvrir un onglet",
-      "gotowindow <fichier> Alias de window"
-    ]);
+    addTerminalText("Commandes disponibles :", "terminal-help-heading");
+    // Présente chaque commande et sa définition dans deux colonnes séparées.
+    const helpCommands = [
+      ["help", "Afficher cette aide"],
+      ["whoami", "Présenter mon profil"],
+      ["interests", "Afficher mes centres d'intérêt"],
+      ["projects", "Résumer mes projets"],
+      ["experience", "Résumer mes expériences"],
+      ["skills", "Afficher mes compétences"],
+      ["contact", "Afficher mes coordonnées"],
+      ["clear", "Effacer le terminal"],
+      ["window <fichier>", "Ouvrir un onglet"],
+      ["gotowindow <fichier>", "Alias de window"]
+    ];
+    const helpList = document.createElement("div");
+    helpList.className = "terminal-help-list";
+    helpCommands.forEach(([name, description]) => {
+      const row = document.createElement("div");
+      row.className = "terminal-help-row";
+      const commandName = document.createElement("code");
+      commandName.className = "terminal-help-command";
+      commandName.textContent = name;
+      const commandDescription = document.createElement("span");
+      commandDescription.className = "terminal-help-description";
+      commandDescription.textContent = description;
+      row.append(commandName, commandDescription);
+      helpList.appendChild(row);
+    });
+    terminalOutput.appendChild(helpList);
+    terminalOutput.scrollTop = terminalOutput.scrollHeight;
     addTerminalText("Exemple : window open_projects.html");
     return;
   }
