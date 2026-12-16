@@ -236,7 +236,7 @@ h1 span { color: #9a86ed; }
 .terminal-input-wrap input { width: 100%; padding: 3px 0; border: 0; outline: 0; background: transparent; color: #f0f2fa; font: 11px var(--mono); }
 
 /* Affiche une suggestion tant que le champ est vide. */
-.input-hint { position: absolute; top: 3px; left: 0; color: #65718b; font: 10px var(--mono); pointer-events: none; }
+.input-hint { position: absolute; top: 50%; left: 0; transform: translateY(-50%); color: #65718b; font: 10px/1 var(--mono); pointer-events: none; white-space: nowrap; }
 .input-hint.hidden { display: none; }
 
 /* Dessine le bouton Entrée. */
