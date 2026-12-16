@@ -375,6 +375,13 @@ function isOverContent(x, y) {
 function drawRain() {
   // Efface l'image précédente.
   rainContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  // Peint un voile bleu-violet qui sert de couche décorative.
+  const backgroundGradient = rainContext.createLinearGradient(0, 0, window.innerWidth, window.innerHeight);
+  backgroundGradient.addColorStop(0, "#101b32");
+  backgroundGradient.addColorStop(0.52, "#17172b");
+  backgroundGradient.addColorStop(1, "#241936");
+  rainContext.fillStyle = backgroundGradient;
+  rainContext.fillRect(0, 0, window.innerWidth, window.innerHeight);
   // Configure une police monospace pour les symboles.
   rainContext.textAlign = "center";
   rainContext.textBaseline = "middle";
@@ -385,7 +392,7 @@ function drawRain() {
       rainContext.translate(particle.x, particle.y);
       rainContext.rotate(particle.angle);
       rainContext.globalCompositeOperation = "destination-out";
-      rainContext.font = `${particle.size}px ${getComputedStyle(document.body).fontFamily}`;
+      rainContext.font = `${particle.size}px "JetBrains Mono", monospace`;
       rainContext.fillStyle = "rgba(255,255,255,1)";
       rainContext.fillText(particle.symbol, 0, 0);
       rainContext.restore();
