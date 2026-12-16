@@ -39,6 +39,11 @@ pageLinks.forEach((link) => {
   link.addEventListener("click", () => showPage(link.dataset.pageLink));
 });
 
+// Le bouton du pied de page remonte dans la page actuelle sans changer d’onglet.
+document.querySelector("[data-scroll-top]").addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
 // Permet de passer d'un onglet à l'autre avec les flèches du clavier.
 document.querySelectorAll(".nav-tab").forEach((tab, index, tabs) => {
   tab.addEventListener("keydown", (event) => {
