@@ -377,9 +377,9 @@ function drawRain() {
   rainContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
   // Peint un voile bleu-violet qui sert de couche décorative.
   const backgroundGradient = rainContext.createLinearGradient(0, 0, window.innerWidth, window.innerHeight);
-  backgroundGradient.addColorStop(0, "#101b32");
-  backgroundGradient.addColorStop(0.52, "#17172b");
-  backgroundGradient.addColorStop(1, "#241936");
+  backgroundGradient.addColorStop(0, "#1b2b49");
+  backgroundGradient.addColorStop(0.52, "#292642");
+  backgroundGradient.addColorStop(1, "#382747");
   rainContext.fillStyle = backgroundGradient;
   rainContext.fillRect(0, 0, window.innerWidth, window.innerHeight);
   // Configure une police monospace pour les symboles.
@@ -391,9 +391,10 @@ function drawRain() {
       rainContext.save();
       rainContext.translate(particle.x, particle.y);
       rainContext.rotate(particle.angle);
-      rainContext.globalCompositeOperation = "destination-out";
+      // Dessine les symboles en bleu nuit pour qu'ils ressortent du dégradé.
+      rainContext.globalCompositeOperation = "source-over";
       rainContext.font = `${particle.size}px "JetBrains Mono", monospace`;
-      rainContext.fillStyle = "rgba(255,255,255,1)";
+      rainContext.fillStyle = "#080d1b";
       rainContext.fillText(particle.symbol, 0, 0);
       rainContext.restore();
     }
