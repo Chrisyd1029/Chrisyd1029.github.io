@@ -1,1 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- Définit l'encodage pour afficher correctement les accents. -->
+  <meta charset="UTF-8">
+  <!-- Adapte la largeur du site aux écrans mobiles. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Décrit brièvement le contenu du portfolio. -->
+  <meta name="description" content="Portfolio professionnel de Christian Bauer : informatique, programmation, électronique et projets.">
+  <!-- Donne un titre à l'onglet du navigateur. -->
+  <title>Christian Bauer — Portfolio</title>
+  <!-- Préconnecte les serveurs de polices pour accélérer leur chargement. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Charge une police lisible et une police monospace pour les détails techniques. -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Charge la feuille de styles du portfolio. -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Charge le JavaScript après l'analyse du HTML. -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Dessine les caractères animés derrière le contenu du site. -->
+  <canvas id="code-rain" aria-hidden="true"></canvas>
+  <!-- Ajoute des lumières décoratives discrètes dans le fond. -->
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
 
+  <!-- Regroupe l'en-tête et la navigation principale. -->
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- Le logo ramène toujours à la page de profil. -->
+      <button class="brand" type="button" data-page-link="profile" aria-label="Ouvrir le profil">
+        <span class="brand-mark">CB</span>
+        <span class="brand-caption">portfolio<span class="brand-dot">.</span></span>
+      </button>
+      <!-- La navigation utilise des boutons pour changer de section sans recharger la page. -->
+      <nav class="file-nav" aria-label="Navigation principale" role="tablist">
+        <button class="nav-tab active" type="button" role="tab" aria-selected="true" data-page-link="profile"><span class="tab-icon">◈</span> profile.html</button>
+        <button class="nav-tab" type="button" role="tab" aria-selected="false" data-page-link="projects"><span class="tab-icon">▧</span> projects.html</button>
+        <button class="nav-tab" type="button" role="tab" aria-selected="false" data-page-link="experience"><span class="tab-icon">⌘</span> experience.html</button>
+        <button class="nav-tab" type="button" role="tab" aria-selected="false" data-page-link="skills"><span class="tab-icon">{} </span> skills.json</button>
+        <button class="nav-tab" type="button" role="tab" aria-selected="false" data-page-link="contact"><span class="tab-icon">✉</span> contact.txt</button>
+      </nav>
+      <!-- Affiche un indicateur de disponibilité sobre. -->
+      <span class="availability"><i></i> Disponible pour échanger</span>
+    </div>
+  </header>
+
+  <!-- Contient toutes les pages, dont une seule est visible à la fois. -->
+  <main class="main-shell">
+    <!-- Page d'accueil et de présentation. -->
+    <section class="page-section active" id="page-profile" role="tabpanel" aria-labelledby="page-title-profile">
+      <div class="page-topline"><span class="eyebrow">PORTFOLIO PERSONNEL</span><span class="topline-rule"></span><span class="eyebrow muted">01 / 05</span></div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="intro-label"><span class="prompt-mark">></span> Bonjour, je m'appelle</p>
+          <h1 id="page-title-profile">Christian<br><span>Bauer</span><b class="title-cursor">_</b></h1>
+          <p class="hero-description">Curieux de nature, passionné par l'informatique et attiré par tout ce qui permet de comprendre, créer et expérimenter avec la technologie.</p>
+          <div class="hero-tags"><span>Programmation</span><span>Électronique</span><span>Technologies</span></div>
+          <button class="text-link" type="button" data-page-link="projects">Découvrir mes projets <span>↗</span></button>
+        </div>
+
+        <!-- Le terminal est interactif et permet de découvrir les autres sections. -->
+        <section class="terminal-window" aria-label="Terminal interactif">
+          <div class="terminal-topbar">
+            <div class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span>christian@portfolio — terminal</span>
+            <span class="terminal-version">bash</span>
+          </div>
+          <div class="terminal-screen" id="terminal-output" aria-live="polite" aria-relevant="additions text">
+            <p class="terminal-welcome">Bienvenue au terminal professionnel de Christian Bauer. Pour afficher toutes les commandes, veuillez écrire "help" dans le terminal, puis appuyer Entrée.</p>
+          </div>
+          <form class="terminal-form" id="terminal-form" autocomplete="off">
+            <label class="terminal-prompt" for="terminal-input"><span>christian</span><b>@portfolio</b>:~$</label>
+            <div class="terminal-input-wrap">
+              <input id="terminal-input" name="command" type="text" spellcheck="false" aria-label="Saisir une commande" autocomplete="off">
+              <span class="input-hint" id="input-hint">Essayez « help »</span>
+            </div>
+            <button class="terminal-submit" type="submit" aria-label="Exécuter la commande">↵</button>
+          </form>
+          <div class="terminal-foot"><span><i></i> SESSION ACTIVE</span><span>UTF-8&nbsp; · &nbsp;80×24</span></div>
+        </section>
+      </div>
+
+      <!-- Présente la motivation avec des mots simples et durables. -->
+      <section class="about-block">
+        <div class="section-heading"><span class="section-index">01.1</span><h2>Un intérêt qui se construit en faisant</h2></div>
+        <div class="about-grid">
+          <p class="about-lead">J'aime comprendre comment les choses fonctionnent, puis essayer de construire quelque chose moi-même.</p>
+          <div class="about-detail"><p>Mon intérêt pour l'informatique m'amène à explorer aussi bien le code que le matériel. J'apprends en expérimentant, en cherchant des solutions et en améliorant progressivement mes idées.</p><p>Je considère les outils numériques, y compris l'intelligence artificielle, comme des moyens de mieux comprendre un sujet et de développer mes compétences.</p></div>
+        </div>
+      </section>
+      <div class="profile-bottom">
+        <div><span class="micro-label">CE QUI M'ANIME</span><strong>Curiosité <i>·</i> Créativité <i>·</i> Apprentissage</strong></div>
+        <span class="scroll-note">CONTINUER À EXPLORER <span>↓</span></span>
+      </div>
+    </section>
+
+    <!-- Page dédiée aux réalisations personnelles. -->
+    <section class="page-section" id="page-projects" role="tabpanel" aria-labelledby="page-title-projects" hidden>
+      <div class="page-topline"><span class="eyebrow">RÉALISATIONS</span><span class="topline-rule"></span><span class="eyebrow muted">02 / 05</span></div>
+      <div class="page-heading"><p class="intro-label"><span class="prompt-mark">></span> Ce que j'ai exploré</p><h1 id="page-title-projects">Mes <span>projets.</span></h1><p>Des expérimentations personnelles pour apprendre, tester des idées et découvrir de nouvelles possibilités.</p></div>
+      <div class="project-grid">
+        <article class="project-card project-featured">
+          <div class="project-visual tables-visual" aria-hidden="true"><span class="visual-bracket">{</span><div class="table-symbol">▤</div><span class="visual-bracket">}</span><small>WILD TABLES / WEB EXPERIMENT</small></div>
+          <div class="project-content"><div class="card-meta"><span>01 / WEB</span><span class="status-tag">En ligne</span></div><h2>Tables Vivantes Sauvages</h2><p>Un petit site imaginé autour d'un concept fictif : des tables vivantes et sauvages. Ce projet m'a permis d'expérimenter la création d'un site web et de donner forme à une idée originale.</p><a class="card-link" href="https://chrisyd1029.github.io/Tables-Vivantes" target="_blank" rel="noopener noreferrer">Visiter le projet <span>↗</span></a></div>
+        </article>
+        <article class="project-card">
+          <div class="project-visual arduino-visual" aria-hidden="true"><div class="lcd-demo"><span>HELLO WORLD</span><span>ARDUINO PROJECT_</span></div><small>HARDWARE / DISPLAY</small></div>
+          <div class="project-content"><div class="card-meta"><span>02 / ÉLECTRONIQUE</span><span class="status-tag status-learning">Expérimentation</span></div><h2>Écran LCD avec Arduino</h2><p>Une expérimentation avec Arduino et un écran LCD pour afficher du texte. Un premier aperçu de l'interaction entre programmation et composants électroniques.</p><span class="card-note">Projet personnel</span></div>
+        </article>
+      </div>
+      <div class="note-panel"><span class="note-icon">✳</span><p>Cette page évoluera avec mes prochaines expérimentations et les projets que je réaliserai.</p></div>
+    </section>
+
+    <!-- Page qui rassemble les ateliers et découvertes techniques. -->
+    <section class="page-section" id="page-experience" role="tabpanel" aria-labelledby="page-title-experience" hidden>
+      <div class="page-topline"><span class="eyebrow">PARCOURS & DÉCOUVERTES</span><span class="topline-rule"></span><span class="eyebrow muted">03 / 05</span></div>
+      <div class="page-heading"><p class="intro-label"><span class="prompt-mark">></span> Apprendre en pratique</p><h1 id="page-title-experience">Mes <span>expériences.</span></h1><p>Quelques découvertes qui m'ont permis de toucher à différents domaines de la technologie.</p></div>
+      <div class="timeline">
+        <article class="timeline-item"><div class="timeline-marker">01</div><div class="timeline-content"><div class="timeline-meta"><span>EPFL</span><span>PROGRAMMATION</span></div><h2>Découverte de micro:bit</h2><p>Initiation à la programmation avec des cartes micro:bit. J'ai découvert comment écrire des instructions et les utiliser pour faire réagir un petit appareil électronique.</p><div class="skill-pills"><span>Micro:bit</span><span>Logique</span><span>Programmation</span></div></div></article>
+        <article class="timeline-item"><div class="timeline-marker">02</div><div class="timeline-content"><div class="timeline-meta"><span>ETML</span><span>ÉLECTRONIQUE</span></div><h2>Un caméléon électronique</h2><p>Découverte de l'électronique et des circuits imprimés. J'ai soudé un circuit permettant de réaliser un caméléon électronique : des LED changent de couleur selon la couleur détectée par un capteur placé en dessous.</p><div class="skill-pills"><span>Soudure</span><span>Capteurs</span><span>Circuits imprimés</span></div></div></article>
+        <article class="timeline-item"><div class="timeline-marker">03</div><div class="timeline-content"><div class="timeline-meta"><span>CORTEXIA</span><span>INTELLIGENCE ARTIFICIELLE</span></div><h2>Découverte de la reconnaissance d'images</h2><p>Exploration de la reconnaissance d'images par intelligence artificielle : découverte de la manière dont un modèle est entraîné et de la façon dont on peut contribuer à améliorer son apprentissage. J'ai également créé un petit site web avec l'aide de Claude autour du concept des Tables Vivantes.</p><div class="skill-pills"><span>IA</span><span>Reconnaissance d'images</span><span>Création web</span></div></div></article>
+      </div>
+    </section>
+
+    <!-- Page de présentation des compétences sans niveaux artificiels. -->
+    <section class="page-section" id="page-skills" role="tabpanel" aria-labelledby="page-title-skills" hidden>
+      <div class="page-topline"><span class="eyebrow">COMPÉTENCES</span><span class="topline-rule"></span><span class="eyebrow muted">04 / 05</span></div>
+      <div class="page-heading"><p class="intro-label"><span class="prompt-mark">></span> Ce que j'apprends et pratique</p><h1 id="page-title-skills">Mes <span>compétences.</span></h1><p>Un aperçu de mes domaines d'intérêt et des compétences que je développe progressivement.</p></div>
+      <div class="skills-grid">
+        <article class="skill-card"><div class="skill-card-icon">⌘</div><span class="micro-label">01 / LOGICIEL</span><h2>Programmation & web</h2><p>Découverte de la programmation, de la logique informatique et de la création de petits projets web.</p><div class="skill-pills"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Micro:bit</span></div></article>
+        <article class="skill-card"><div class="skill-card-icon">⌁</div><span class="micro-label">02 / MATÉRIEL</span><h2>Électronique & hardware</h2><p>Intérêt pour les composants, les circuits électroniques et les interactions entre logiciel et matériel.</p><div class="skill-pills"><span>Arduino</span><span>Soudure</span><span>Capteurs</span><span>Hardware</span></div></article>
+        <article class="skill-card"><div class="skill-card-icon">✳</div><span class="micro-label">03 / EXPLORATION</span><h2>Intelligence artificielle</h2><p>Curiosité pour le fonctionnement des modèles d'IA, leur entraînement et leurs applications.</p><div class="skill-pills"><span>Reconnaissance d'images</span><span>Outils IA</span></div></article>
+        <article class="skill-card"><div class="skill-card-icon">文</div><span class="micro-label">04 / LANGUES</span><h2>Communication</h2><p>Je peux communiquer dans plusieurs langues et j'aime continuer à les pratiquer.</p><div class="language-list"><span>Français <b>·</b></span><span>Allemand <b>·</b></span><span>Anglais <b>·</b></span><span>Notions d'italien</span></div></article>
+      </div>
+      <div class="soft-skills"><span class="micro-label">QUALITÉS PERSONNELLES</span><div><span>Curiosité</span><span>Créativité</span><span>Motivation</span><span>Apprentissage rapide</span><span>Esprit d'expérimentation</span></div></div>
+      <p class="skills-disclaimer">Je suis au début de mon parcours et je continue à développer ces compétences à travers la pratique et de nouveaux projets.</p>
+    </section>
+
+    <!-- Page de contact avec des liens directs et accessibles. -->
+    <section class="page-section" id="page-contact" role="tabpanel" aria-labelledby="page-title-contact" hidden>
+      <div class="page-topline"><span class="eyebrow">PRENDRE CONTACT</span><span class="topline-rule"></span><span class="eyebrow muted">05 / 05</span></div>
+      <div class="contact-layout">
+        <div class="contact-copy"><p class="intro-label"><span class="prompt-mark">></span> Restons en contact</p><h1 id="page-title-contact">Une idée ?<br><span>Écrivons-nous.</span></h1><p>Pour échanger à propos de mes projets, de mes intérêts ou d'une éventuelle opportunité, vous pouvez me contacter par e-mail ou retrouver mes projets sur GitHub.</p></div>
+        <div class="contact-cards">
+          <a class="contact-card" href="mailto:christian.bauer870@gmail.com"><span class="contact-icon">✉</span><span><small>EMAIL</small><strong>christian.bauer870@gmail.com</strong></span><b>↗</b></a>
+          <a class="contact-card" href="https://github.com/Chrisyd1029" target="_blank" rel="noopener noreferrer"><span class="contact-icon">⌘</span><span><small>GITHUB</small><strong>github.com/Chrisyd1029</strong></span><b>↗</b></a>
+        </div>
+      </div>
+      <div class="contact-footnote"><span class="pulse-dot"></span> Merci d'avoir pris le temps de découvrir mon portfolio.</div>
+    </section>
+  </main>
+
+  <!-- Le pied de page reste identique sur toutes les sections. -->
+  <footer class="site-footer"><span>© <span id="current-year"></span> Christian Bauer</span><span>Conçu avec curiosité <b>✳</b> et quelques lignes de code.</span><button type="button" data-page-link="profile">Retour en haut ↑</button></footer>
+</body>
+</html>
