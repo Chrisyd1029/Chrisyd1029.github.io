@@ -377,44 +377,25 @@ function resizeRain() {
   }));
 }
 
-// Vérifie si une position se trouve derrière une carte ou un panneau opaque.
-function isOverContent(x, y) {
-  // Recherche les panneaux qui recouvrent réellement le point.
-  const protectedElements = document.querySelectorAll(".terminal-window, .project-card, .skill-card, .contact-card, .note-panel, .soft-skills, .timeline-marker, .timeline-content, .site-header, .site-footer");
-  for (const element of protectedElements) {
-    const rect = element.getBoundingClientRect();
-    if (x >= rect.left - 5 && x <= rect.right + 5 && y >= rect.top - 5 && y <= rect.bottom + 5) return true;
-  }
-  return false;
-}
-
 // Dessine une image de l'animation.
 function drawRain() {
   // Efface l'image précédente.
   rainContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
-  // Peint un voile bleu-violet qui sert de couche décorative.
-  const backgroundGradient = rainContext.createLinearGradient(0, 0, window.innerWidth, window.innerHeight);
-  backgroundGradient.addColorStop(0, "#1b2b49");
-  backgroundGradient.addColorStop(0.52, "#292642");
-  backgroundGradient.addColorStop(1, "#382747");
-  rainContext.fillStyle = backgroundGradient;
-  rainContext.fillRect(0, 0, window.innerWidth, window.innerHeight);
+  // Ne peint aucun fond : le canevas reste transparent et laisse voir le fond du site.
   // Configure une police monospace pour les symboles.
   rainContext.textAlign = "center";
   rainContext.textBaseline = "middle";
   // Dessine et déplace chaque caractère.
   rainParticles.forEach((particle) => {
-    if (!isOverContent(particle.x, particle.y)) {
-      rainContext.save();
-      rainContext.translate(particle.x, particle.y);
-      rainContext.rotate(particle.angle);
-      // Dessine les symboles en bleu nuit pour qu'ils ressortent du dégradé.
-      rainContext.globalCompositeOperation = "source-over";
-      rainContext.font = `${particle.size}px "JetBrains Mono", monospace`;
-      rainContext.fillStyle = "#080d1b";
-      rainContext.fillText(particle.symbol, 0, 0);
-      rainContext.restore();
-    }
+    // Dessine chaque symbole en noir ; les éléments du site le recouvrent naturellement.
+    rainContext.save();
+    rainContext.translate(particle.x, particle.y);
+    rainContext.rotate(particle.angle);
+    rainContext.globalCompositeOperation = "source-over";
+    rainContext.font = `${particle.size}px "JetBrains Mono", monospace`;
+    rainContext.fillStyle = "#000000";
+    rainContext.fillText(particle.symbol, 0, 0);
+    rainContext.restore();
     particle.x += particle.drift;
     particle.y += particle.speed;
     if (particle.y > window.innerHeight + 35) {
