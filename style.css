@@ -440,3 +440,29 @@ h1 span { color: #9a86ed; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   #code-rain { display: none; }
 }
+
+
+/* ============================== */
+/* AIDE DU TERMINAL               */
+/* ============================== */
+
+/* Sépare visuellement le titre de la liste des commandes. */
+.terminal-help-heading { margin: 0 0 9px; color: #aebcff; font-weight: 600; }
+
+/* Aligne les commandes et leurs descriptions en deux colonnes. */
+.terminal-help-list { display: grid; gap: 5px; margin: 0 0 12px; }
+
+/* Crée une ligne distincte pour chaque commande. */
+.terminal-help-row { display: grid; grid-template-columns: minmax(145px,  .9fr) minmax(0, 1.4fr); align-items: baseline; gap: 12px; padding: 4px 8px; border-left: 2px solid rgba(143, 125, 230, .42); border-radius: 0 4px 4px 0; background: rgba(255, 255, 255, .025); }
+
+/* Met le nom de la commande en évidence. */
+.terminal-help-command { color: #a995f7; font: 10px var(--mono); white-space: nowrap; }
+
+/* Affiche la définition dans une teinte plus douce. */
+.terminal-help-description { color: #d0d7e8; font: 10px/1.6 var(--mono); }
+
+/* Empile les colonnes lorsque l'écran est très étroit. */
+@media (max-width: 420px) {
+  .terminal-help-row { grid-template-columns: 1fr; gap: 2px; }
+  .terminal-help-description { padding-left: 9px; }
+}
