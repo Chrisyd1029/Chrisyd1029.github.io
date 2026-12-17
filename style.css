@@ -529,17 +529,25 @@ h1 span { color: #9a86ed; }
 .mobile-nav-item.active { background: rgba(139, 104, 231, .12); color: var(--text); }
 .mobile-nav-item.active .tab-icon { color: #b5a4ff; }
 
-/* Passe à une barre compacte avant que les onglets ne manquent de place. */
-@media (max-width: 1050px) {
-  .header-inner { position: relative; flex-wrap: nowrap; gap: 16px; padding-top: 0; }
-  .file-nav { display: none; }
-  .mobile-nav { display: block; flex-shrink: 0; }
-  .availability { margin-left: auto; }
+/* Passe à une barre compacte avant que les onglets ne manquent de place.
+   Les règles prioritaires empêchent l'ancien mode sur deux lignes de réapparaître. */
+@media (max-width: 1150px) {
+  .site-header .header-inner {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    gap: 16px;
+    padding-top: 0;
+  }
+  .site-header .file-nav { display: none !important; }
+  .site-header .mobile-nav { display: block !important; flex: 0 0 auto; }
+  .site-header .availability { margin-left: auto; flex: 0 0 auto; }
 }
 
 /* Sur téléphone, le menu reste aligné à droite sans créer de défilement. */
 @media (max-width: 640px) {
-  .header-inner { gap: 12px; }
+  .site-header .header-inner { gap: 12px; }
   .mobile-menu-toggle { padding: 9px 11px; }
   .mobile-nav-panel { min-width: min(220px, calc(100vw - 32px)); }
 }
