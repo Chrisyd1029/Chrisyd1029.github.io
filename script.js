@@ -233,7 +233,7 @@ function runCommand(rawCommand) {
     });
     terminalOutput.appendChild(helpList);
     terminalOutput.scrollTop = terminalOutput.scrollHeight;
-    addTerminalText("Exemple : window open_projects.html");
+    addTerminalText("Exemple : window projects.html");
     return;
   }
 
@@ -289,7 +289,7 @@ function runCommand(rawCommand) {
   if (command === "window" || command === "gotowindow") {
     if (!argument) {
       addTerminalText("Utilisation : window <fichier>");
-      addTerminalText("Exemple : window open_projects.html");
+      addTerminalText("Exemple : window projects.html");
       return;
     }
     openTerminalPage(argument);
