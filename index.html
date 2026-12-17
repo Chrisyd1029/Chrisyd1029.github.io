@@ -15,7 +15,7 @@
   <!-- Charge une police lisible et une police monospace pour les détails techniques. -->
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- Charge la feuille de styles du portfolio. -->
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <!-- Charge le JavaScript après l'analyse du HTML. -->
   <script src="script.js?v=5" defer></script>
 </head>
@@ -42,6 +42,19 @@
         <button class="nav-tab" type="button" role="tab" aria-selected="false" data-page-link="skills"><span class="tab-icon">{} </span> skills.json</button>
         <button class="nav-tab" type="button" role="tab" aria-selected="false" data-page-link="contact"><span class="tab-icon">✉</span> contact.txt</button>
       </nav>
+      <!-- Remplace les onglets par un menu déroulant lorsque l'espace manque. -->
+      <details class="mobile-nav">
+        <summary class="mobile-menu-toggle" aria-label="Ouvrir le menu de navigation">
+          <span aria-hidden="true">☰</span> Menu
+        </summary>
+        <nav class="mobile-nav-panel" aria-label="Navigation compacte">
+          <button class="mobile-nav-item active" type="button" data-page-link="profile"><span class="tab-icon">◈</span> profile.html</button>
+          <button class="mobile-nav-item" type="button" data-page-link="projects"><span class="tab-icon">▧</span> projects.html</button>
+          <button class="mobile-nav-item" type="button" data-page-link="experience"><span class="tab-icon">⌘</span> experience.html</button>
+          <button class="mobile-nav-item" type="button" data-page-link="skills"><span class="tab-icon">{} </span> skills.json</button>
+          <button class="mobile-nav-item" type="button" data-page-link="contact"><span class="tab-icon">✉</span> contact.txt</button>
+        </nav>
+      </details>
       <!-- Affiche un indicateur de disponibilité sobre. -->
       <span class="availability"><i></i> Disponible pour échanger</span>
     </div>
