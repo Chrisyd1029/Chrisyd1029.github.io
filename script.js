@@ -36,7 +36,12 @@ function showPage(pageName) {
 
 // Connecte tous les boutons de navigation à la même fonction.
 pageLinks.forEach((link) => {
-  link.addEventListener("click", () => showPage(link.dataset.pageLink));
+  link.addEventListener("click", () => {
+    showPage(link.dataset.pageLink);
+    // Referme le menu compact après le choix d'une section.
+    const mobileMenu = document.querySelector(".mobile-nav");
+    if (mobileMenu) mobileMenu.open = false;
+  });
 });
 
 // Le bouton du pied de page remonte dans la page actuelle sans changer d’onglet.
