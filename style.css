@@ -466,3 +466,80 @@ h1 span { color: #9a86ed; }
   .terminal-help-row { grid-template-columns: 1fr; gap: 2px; }
   .terminal-help-description { padding-left: 9px; }
 }
+
+
+/* ============================== */
+/* MENU COMPACT DE NAVIGATION     */
+/* ============================== */
+
+/* Le menu compact remplace les onglets quand la largeur devient limitée. */
+.mobile-nav { display: none; }
+
+/* Présente le bouton du menu dans le même style que le reste du site. */
+.mobile-menu-toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(23, 29, 43, .78);
+  color: #dce2f1;
+  font: 500 11px var(--mono);
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
+}
+.mobile-menu-toggle::-webkit-details-marker { display: none; }
+.mobile-menu-toggle span { color: #a995f7; font-size: 15px; }
+.mobile-nav[open] .mobile-menu-toggle { border-color: rgba(143, 125, 230, .55); }
+
+/* Affiche les sections dans un panneau flottant sous le bouton. */
+.mobile-nav-panel {
+  position: absolute;
+  top: calc(100% + 9px);
+  right: 0;
+  z-index: 30;
+  display: grid;
+  min-width: 220px;
+  padding: 7px;
+  border: 1px solid rgba(143, 125, 230, .28);
+  border-radius: 12px;
+  background: rgba(15, 19, 30, .97);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, .38);
+  backdrop-filter: blur(18px);
+}
+
+/* Garde les mêmes repères visuels que les onglets classiques. */
+.mobile-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 12px 13px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #a5aec2;
+  text-align: left;
+  font: 500 11px var(--mono);
+  cursor: pointer;
+}
+.mobile-nav-item:hover,
+.mobile-nav-item.active { background: rgba(139, 104, 231, .12); color: var(--text); }
+.mobile-nav-item.active .tab-icon { color: #b5a4ff; }
+
+/* Passe à une barre compacte avant que les onglets ne manquent de place. */
+@media (max-width: 1050px) {
+  .header-inner { position: relative; flex-wrap: nowrap; gap: 16px; padding-top: 0; }
+  .file-nav { display: none; }
+  .mobile-nav { display: block; flex-shrink: 0; }
+  .availability { margin-left: auto; }
+}
+
+/* Sur téléphone, le menu reste aligné à droite sans créer de défilement. */
+@media (max-width: 640px) {
+  .header-inner { gap: 12px; }
+  .mobile-menu-toggle { padding: 9px 11px; }
+  .mobile-nav-panel { min-width: min(220px, calc(100vw - 32px)); }
+}
